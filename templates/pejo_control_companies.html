@@ -208,16 +208,18 @@
                                     value="{{ csrf_token() }}"
                                 >
 
-                                <input
-                                    type="password"
-                                    name="new_pin"
-                                    placeholder="Neue PIN (4–12 Ziffern)"
-                                    minlength="4"
-                                    maxlength="12"
-                                    pattern="[0-9]{4,12}"
-                                    autocomplete="new-password"
-                                    required
-                                >
+                                 <input
+                                     type="password"
+                                     name="new_pin"
+                                     placeholder="Neue PIN (6–12 Ziffern)"
+                                     inputmode="numeric"
+                                     minlength="6"
+                                     maxlength="12"
+                                     pattern="[0-9]{6,12}"
+                                     autocomplete="new-password"
+                                     title="Bitte 6 bis 12 Ziffern eingeben."
+                                     required
+                               >
 
                                 <br>
 
