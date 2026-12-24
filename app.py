@@ -40,7 +40,10 @@ app = Flask(
     static_folder=os.path.join(BASE_DIR, "static"),
 )
 
-app.secret_key = os.environ.get("SECRET_KEY", "dev-secret")
+app.secret_key = os.environ.get("SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("SECRET_KEY is not set")
 DEFAULT_COMPANY_ID = int(os.environ.get("COMPANY_ID", "1"))
 # PEJO Super Admin – vlasnik aplikacije
 
