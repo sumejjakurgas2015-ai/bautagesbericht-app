@@ -774,7 +774,7 @@ def inject_user():
 
 @app.route("/routes")
 def routes():
-    return "<br>".join(sorted([str(r) for r in app.url_map.iter_rules()]))
+    abort(404)
 
 
 @app.route("/register", methods=["GET", "POST"])
