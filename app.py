@@ -793,6 +793,10 @@ def register():
             flash("Bitte Firma, Name und PIN eingeben.", "error")
             return render_template("register.html")
 
+        if not pin.isascii() or not pin.isdigit() or not 6 <= len(pin) <= 12:
+            flash("Die PIN muss aus 6 bis 12 Ziffern bestehen.", "error")
+            return render_template("register.html")
+
         conn = get_db()
         cur = conn.cursor()
 
@@ -1361,8 +1365,8 @@ def pejo_control_demo9_reset_pin():
 
     new_pin = (request.form.get("new_pin") or "").strip()
 
-    if not new_pin.isdigit() or not 4 <= len(new_pin) <= 12:
-        flash("Die PIN muss aus 4 bis 12 Ziffern bestehen.", "error")
+    if not new_pin.isascii() or not new_pin.isdigit() or not 6 <= len(new_pin) <= 12:
+        flash("Die PIN muss aus 6 bis 12 Ziffern bestehen.", "error")
         return redirect(url_for("pejo_control_companies"))
 
     conn = get_db()
@@ -2631,8 +2635,8 @@ def users_add():
 
         if not name or len(name) > 100:
             flash("Bitte einen Namen mit maximal 100 Zeichen eingeben.", "error")
-        elif not pin.isdigit() or not 4 <= len(pin) <= 12:
-            flash("Die PIN muss aus 4 bis 12 Ziffern bestehen.", "error")
+        elif not pin.isascii() or not pin.isdigit() or not 6 <= len(pin) <= 12:
+            flash("Die PIN muss aus 6 bis 12 Ziffern bestehen.", "error")
         elif role not in ("worker", "vorarbeiter"):
             flash("Ungültige Mitarbeiterfunktion.", "error")
         else:
