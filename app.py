@@ -44,6 +44,11 @@ app.secret_key = os.environ.get("SECRET_KEY")
 
 if not app.secret_key:
     raise RuntimeError("SECRET_KEY is not set")
+
+# PEJO Sicherheit – Session-Schutz
+app.config["SESSION_COOKIE_SECURE"] = True
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 DEFAULT_COMPANY_ID = int(os.environ.get("COMPANY_ID", "1"))
 # PEJO Super Admin – vlasnik aplikacije
 
