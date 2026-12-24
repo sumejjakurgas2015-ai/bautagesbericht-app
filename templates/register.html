@@ -12,7 +12,17 @@
         <input type="text" name="name" required>
 
         <label>PIN</label>
-        <input type="password" name="pin" required>
+        <input type="password"
+       name="pin"
+       inputmode="numeric"
+       pattern="[0-9]{6,12}"
+       minlength="6"
+       maxlength="12"
+       autocomplete="new-password"
+       title="Bitte 6 bis 12 Ziffern eingeben."
+       required>
+
+<small>PIN: 6 bis 12 Ziffern</small>
 
         <br><br>
         <button type="submit">Registrieren</button>
